@@ -1,15 +1,73 @@
 <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
-    <div class="sidebar-brand"><a href="{{ url('dashboard') }}" class="brand-link"><span class="brand-text">Rental Mobil</span></a></div>
+    <!--begin::Sidebar Brand-->
+    <div class="sidebar-brand">
+        <!--begin::Brand Link-->
+        <a href="{{ route('dashboard') }}" class="brand-link">
+            <!--begin::Brand Image-->
+            {{-- <img
+              src="./assets/img/AdminLTELogo.png"
+              alt="AdminLTE Logo"
+              class="brand-image opacity-75 shadow"
+            /> --}}
+            <!--end::Brand Image-->
+            <!--begin::Brand Text-->
+            <span class="brand-text fw-light">Rental Mobil</span>
+            <!--end::Brand Text-->
+        </a>
+        <!--end::Brand Link-->
+    </div>
+    <!--end::Sidebar Brand-->
+
+    <!--begin::Sidebar Search-->
+    <div class="sidebar-search" role="search">
+        <label for="sidebar-search-input" class="visually-hidden">Filter menu</label>
+        <input type="search" id="sidebar-search-input" class="form-control form-control-sm" placeholder="Filter menu…"
+            autocomplete="off" data-lte-toggle="sidebar-search" data-lte-target="#navigation" />
+        <p class="fs-7 text-secondary mt-2 mb-0" data-lte-search-empty role="status" hidden>
+            No matching pages.
+        </p>
+    </div>
+    <!--end::Sidebar Search-->
+
+    <!--begin::Sidebar Wrapper-->
     <div class="sidebar-wrapper">
-        <ul class="nav sidebar-menu flex-column">
-            @foreach (['dashboard' => 'speedometer', 'pelanggan' => 'people', 'mobil' => 'car-front', 'rental' => 'cart'] as $menu => $icon)
+        <nav class="mt-2" aria-label="Main navigation">
+            <!--begin::Sidebar Menu-->
+            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation">
                 <li class="nav-item">
-                    <a href="{{ url($menu) }}" class="nav-link {{ request()->is($menu.'*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-{{ $icon }}"></i>
-                        <p>{{ ucfirst($menu) }}</p>
+                    <a href="{{ route('dashboard') }}" class="nav-link {{ request()->is('dashboard') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-speedometer"></i>
+                        <p>Dashboard</p>
                     </a>
                 </li>
-            @endforeach
-        </ul>
+                <li class="nav-item menu-open">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-database"></i>
+                        <p>Data Master <i class="nav-arrow bi bi-chevron-right"></i></p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('pelanggan.index') }}" class="nav-link {{ request()->is('pelanggan*') ? 'active' : '' }}">
+                                <i class="nav-icon bi bi-people"></i>
+                                <p>Pelanggan</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('mobil.index') }}" class="nav-link {{ request()->is('mobil*') ? 'active' : '' }}">
+                                <i class="nav-icon bi bi-car-front"></i>
+                                <p>Mobil</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('rental.index') }}" class="nav-link {{ request()->is('rental*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-cart"></i>
+                        <p>Rental</p>
+                    </a>
+                </li>
+            </ul>
+        </nav>
     </div>
+    <!--end::Sidebar Wrapper-->
 </aside>
